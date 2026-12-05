@@ -1,6 +1,7 @@
 ---
 title: "How doNotTrack policies work in Calico BPF Dataplane"
 date: 2023-05-30
+tags: ["calico", "ebpf", "xdp", "networking"]
 ---
 
 Almost all modern network systems, including stateful firewalls, make use of connection tracking (“conntrack”)

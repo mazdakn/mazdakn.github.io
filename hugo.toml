@@ -9,9 +9,16 @@ enableGitInfo = true
 
 [params]
   mainSections = ['posts']
+  description = 'Network and systems engineer working on distributed systems, Linux kernel data planes, eBPF/XDP, and cloud-native networking.'
+  fallBackOgImage = 'images/mazdak.png'
+  showRelatedInSidebar = true
+  showRelatedInArticle = true
+
+[taxonomies]
+  tag = 'tags'
 
 [markup.goldmark.renderHooks.link]
-  enableDefault = true
+  useEmbedded = 'fallback'
 
 [frontmatter]
   date = ['date', ':git', ':fileModTime', ':default']
@@ -20,14 +27,14 @@ enableGitInfo = true
   draft = false
   sidebar = true
   toc = true
-  [cascade._target]
+  [cascade.target]
     path = '/posts/**'
 
 [[cascade]]
   [cascade.build]
     render = 'never'
     list = 'never'
-  [cascade._target]
+  [cascade.target]
     path = '{/resume,/resume/**}'
 
 [[menu.main]]

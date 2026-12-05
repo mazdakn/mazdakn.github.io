@@ -1,6 +1,8 @@
 ---
 title: "Operating Tiered Policy at Scale: Calico Tiers, Shadow Rules, and Team Ownership"
-date: 2026-06-26
+date: 2026-07-09
+series: "Tiered Network Policy"
+tags: ["kubernetes", "calico", "networking", "security"]
 ---
 
 *Part 2 of a two-part series on the hierarchy of trust. [Part 1](tiered-policies-part-1.md) covered why flat network policy breaks down at scale and how the native Kubernetes `ClusterNetworkPolicy` API answers it with a fixed three-layer hierarchy. This post extends that model with Calico, shows how the two interoperate, and digs into what running tiers in production actually costs.*
