@@ -2,7 +2,6 @@ baseURL = 'https://www.mazdak.tech/'
 languageCode = 'en-us'
 title = 'Mazdak Nasab'
 enableGitInfo = true
-ignoreFiles = ['README\.md$']
 
 [module]
   [[module.imports]]
@@ -16,28 +15,6 @@ ignoreFiles = ['README\.md$']
 
 [frontmatter]
   date = ['date', ':git', ':fileModTime', ':default']
-
-[[cascade]]
-  title = 'About Me'
-  showtitle = false
-  sidebar = true
-  toc = false
-  showdate = false
-  showreadtime = false
-  showshare = false
-  [cascade._target]
-    path = '{/,/about}'
-
-[[cascade]]
-  aliases = ['/about/']
-  [cascade._target]
-    path = '/'
-
-[[cascade]]
-  [cascade.build]
-    render = 'never'
-  [cascade._target]
-    path = '/about'
 
 [[cascade]]
   draft = false

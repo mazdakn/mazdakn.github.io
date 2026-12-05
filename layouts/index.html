@@ -1,20 +1,19 @@
 {{- define "main" }}
-{{- $page := default . (site.GetPage "/about") }}
-{{- $p := $page.Params }}
+{{- $p := .Params }}
 <div class="{{ if ne $p.singleColumn true }}grid-inverse {{ end }}wrap content">
   <article class="post_content">
     {{- if ne $p.showtitle false }}
-      {{- with $page.Title }}
+      {{- with .Title }}
         <h1 class="post_title">{{ . | markdownify }}</h1>
       {{- end }}
     {{- end }}
-    {{- partial "post-meta" $page }}
+    {{- partial "post-meta" . }}
     <div class="post_body">
-      {{- $page.Content }}
+      {{- .Content }}
     </div>
   </article>
-  {{- if ( ne $p.sidebar false ) }}
-    {{- partial "sidebar" $page }}
+  {{- if ne $p.sidebar false }}
+    {{- partial "sidebar" . }}
   {{- end }}
 </div>
 {{- end }}

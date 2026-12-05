@@ -1,3 +1,15 @@
+---
+title: "About Me"
+aliases:
+  - /about/
+showtitle: false
+sidebar: true
+toc: false
+showdate: false
+showreadtime: false
+showshare: false
+---
+
 ![Mazdak Nasab](/images/mazdak.png " ")
 
 I am a network and systems engineer with over 15 years of experience building secure, high-performance distributed systems, Linux kernel data planes, and cloud-native networking infrastructure.
