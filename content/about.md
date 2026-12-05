@@ -10,8 +10,8 @@ Check out my [GitHub] for recent work, or connect with me on [LinkedIn]. For a f
 
 - [Tiered Network Policy: Scaling Kubernetes Security](https://www.tigera.io/blog/tiered-network-policy-scaling-kubernetes-security/)
 - [How doNotTrack policies work in the Calico eBPF dataplane](https://www.tigera.io/blog/how-donottrack-policies-work-in-the-calico-ebpf-dataplane/)
-- [Assessing the Quality of Packet-Level Traces Collected on Internet Backbone Links](/articles/Assessing%20the%20Quality%20of%20Packet-Level%20Traces%20Collected%20on%20Internet%20Backbone%20Links.pdf)
-- [Security Functions for Virtual Machines via Introspection (Master's Thesis)](/articles/chalmers%20-%20report.pdf)
+- [Assessing the Quality of Packet-Level Traces Collected on Internet Backbone Links](/articles/packet-level-trace-quality.pdf)
+- [Security Functions for Virtual Machines via Introspection (Master's Thesis)](/articles/chalmers-masters-thesis.pdf)
 - [Hypervisor Integrity Measurement Assistant](/articles/CLOSER_2013_48_CR.pdf)
 
 

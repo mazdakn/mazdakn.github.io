@@ -1,11 +1,10 @@
 {{- define "main" }}
 {{- $page := default . (site.GetPage "/about") }}
 {{- $p := $page.Params }}
-{{- $hasLeadingH1 := gt (len (findRE `^\s*#\s+` $page.RawContent 1)) 0 }}
 <div class="{{ if ne $p.singleColumn true }}grid-inverse {{ end }}wrap content">
   <article class="post_content">
-    {{- if and (not $hasLeadingH1) (ne $p.showtitle false) }}
-      {{- with (partial "page-title" $page) }}
+    {{- if ne $p.showtitle false }}
+      {{- with $page.Title }}
         <h1 class="post_title">{{ . | markdownify }}</h1>
       {{- end }}
     {{- end }}
