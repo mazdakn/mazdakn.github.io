@@ -35,7 +35,7 @@ enableGitInfo = true
     render = 'never'
     list = 'never'
   [cascade.target]
-    path = '{/resume,/resume/**}'
+    path = '/resume'
 
 [[menu.main]]
   name = "About"
