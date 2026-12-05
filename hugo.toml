@@ -24,11 +24,11 @@ enableGitInfo = true
     path = '/posts/**'
 
 [[cascade]]
-  draft = true
-  sidebar = true
-  toc = false
+  [cascade.build]
+    render = 'never'
+    list = 'never'
   [cascade._target]
-    path = '/resume/**'
+    path = '{/resume,/resume/**}'
 
 [[menu.main]]
   name = "About"
