@@ -2,12 +2,6 @@
 title: "About Me"
 aliases:
   - /about/
-showtitle: false
-sidebar: true
-toc: false
-showdate: false
-showreadtime: false
-showshare: false
 ---
 
 ![Mazdak Nasab](/images/mazdak.png " ")
