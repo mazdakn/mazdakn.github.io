@@ -1,0 +1,39 @@
+/* Mermaid diagrams */
+pre.mermaid {
+  background: transparent;
+  text-align: center;
+  padding: 1rem 0;
+  overflow-x: auto;
+}
+
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Theme-aware static SVG diagrams (e.g. D2) */
+html[data-theme="dark"] img[src$="#light"],
+html[data-theme="light"] img[src$="#dark"] {
+  display: none;
+}
+
+img[src$="#light"],
+img[src$="#dark"] {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hugo native GoAT SVG diagrams */
+.goat.svg-container {
+  margin: 1.5rem 0;
+  color: var(--primary);
+}
+
+.goat.svg-container svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
