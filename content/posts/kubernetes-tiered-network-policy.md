@@ -43,26 +43,26 @@ Recognizing these scalability constraints, the SIG-Network Policy API group deve
 
 This API completely shifts how cluster administrators manage traffic by introducing a native, three-tiered evaluation hierarchy:
 
-```
-┌────────────────────────────────────────────────────────┐
-│ 1. ClusterNetworkPolicy (Admin tier)                   │
-│    Scope: Cluster-wide                                 │  ◄── Strict Guardrails (Security/Platform)
-│    Actions: Accept, Deny, Pass                         │
-└───────────────────────────┬────────────────────────────┘
-                            │ (If Pass or no match)
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│ 2. Standard NetworkPolicy                              │
-│    Scope: Namespace                                    │  ◄── Application Logic (Developers)
-│    Actions: Allow-only (implicit deny)                 │
-└───────────────────────────┬────────────────────────────┘
-                            │ (If no match)
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│ 3. ClusterNetworkPolicy (Baseline tier)                │
-│    Scope: Cluster-wide                                 │  ◄── Default Fallbacks (Security/Platform)
-│    Actions: Accept, Deny, Pass                         │
-└────────────────────────────────────────────────────────┘
+```goat
++--------------------------------------------------------+
+| 1. ClusterNetworkPolicy (Admin tier)                   |
+|    Scope: Cluster-wide                                 |<-- Strict Guardrails
+|    Actions: Accept / Deny / Pass                       |    (Security / Platform)
++---------------------------+----------------------------+
+                            |  If Pass or no match
+                            v
++--------------------------------------------------------+
+| 2. Standard NetworkPolicy                              |
+|    Scope: Namespace                                    |<-- Application Logic
+|    Actions: Allow-only (implicit deny)                 |    (Developers)
++---------------------------+----------------------------+
+                            |  If no match
+                            v
++--------------------------------------------------------+
+| 3. ClusterNetworkPolicy (Baseline tier)                |
+|    Scope: Cluster-wide                                 |<-- Default Fallbacks
+|    Actions: Accept / Deny / Pass                       |    (Security / Platform)
++--------------------------------------------------------+
 ```
 
 **The Top Layer: ClusterNetworkPolicy (Admin tier):** This is the high-priority tier controlled by cluster and security administrators. Rules here are evaluated first, and two of its three actions are *terminal*: an Accept or a Deny is a final verdict that bypasses the developer's NetworkPolicy layer entirely. A Deny here cannot be overridden by any developer manifest, but the same is true of Accept: if an admin explicitly accepts traffic, it is permitted regardless of what a developer policy would have decided. This is the crucial difference from a standard NetworkPolicy allow, which is *additive*. An Admin-tier Accept is an override, not a contribution. Only the third action, Pass, is non-terminal: it declines to decide and hands evaluation down to the next tier.

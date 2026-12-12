@@ -13,31 +13,27 @@ In [Part 1](kubernetes-tiered-network-policy.md) we established why a flat rule 
 
 Although we illustrated that model with Kubernetes `ClusterNetworkPolicy`, the same architecture appears across almost every modern firewall—from traditional perimeter and zone firewalls to cloud hierarchical firewall policies (organization → folder → VPC), host-based rule chains, and container CNI policy engines. Some platforms give you a fixed three-layer stack; others let you define arbitrary custom tiers. In every case, the evaluation pipeline looks roughly the same:
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ Tier 1 (Highest Precedence)      Owner: Security             │
-│   ├─ rule 10 ─┐                                              │
-│   ├─ rule 20  │  evaluated top-down                          │
-│   └─ ...      ▼  → Allow | Deny | Pass                       │
-│   end-of-tier default: Pass | Deny                           │
-└───────────────────────────────┬──────────────────────────────┘
-                                │ (If Pass or no match)
-                                ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Tier 2                           Owner: Platform / Network   │
-│   └─ rules … → Allow | Deny | Pass                           │
-│   end-of-tier default: Pass | Deny                           │
-└───────────────────────────────┬──────────────────────────────┘
-                                │ (If Pass or no match)
-                                ▼
-                              ⋮   (optional intermediate tiers)
-                                │
-                                ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Final Tier (Lowest Precedence)   Owner: Application Teams    │
-│   └─ rules … → Allow | Deny                                  │
-│   end-of-tier default: Deny  (fail-closed safety net)        │
-└──────────────────────────────────────────────────────────────┘
+```goat
++--------------------------------------------------------------+
+| Tier 1 (Highest Precedence)      Owner: Security             |
+|   - rule 10, rule 20, ...  --> Allow / Deny / Pass           |
+|   end-of-tier default: Pass / Deny                           |
++------------------------------+-------------------------------+
+                               |  If Pass or no match
+                               v
++--------------------------------------------------------------+
+| Tier 2                           Owner: Platform / Network   |
+|   - rules ...              --> Allow / Deny / Pass           |
+|   end-of-tier default: Pass / Deny                           |
++------------------------------+-------------------------------+
+                               |
+                               :  optional intermediate tiers
+                               v
++--------------------------------------------------------------+
+| Final Tier (Lowest Precedence)   Owner: Application Teams    |
+|   - rules ...              --> Allow / Deny                  |
+|   end-of-tier default: Deny  (fail-closed safety net)        |
++--------------------------------------------------------------+
 ```
 
 Adopting this hierarchy solves the *Day 1* architecture problem: central teams get un-overrideable guardrails, and application teams regain autonomy. What catches organizations off guard is the *Day 2* operational shift. Moving from a flat rule list to a multi-layered, multi-owner execution stack trades configuration chaos for a different cost: **operational complexity**.

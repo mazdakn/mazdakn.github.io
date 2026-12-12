@@ -11,23 +11,27 @@ Cloud infrastructure, containers, and microservices broke almost every assumptio
 
 Modern firewalls—across cloud VPCs, Kubernetes CNI engines, host-based microsegmentation platforms, and service meshes—are not simply virtualized copies of legacy appliances. They represent a fundamentally different architecture, built around **workload identity, declarative intent, and distributed enforcement**.
 
-```
-Legacy Perimeter Firewall                Modern Distributed Firewall
-─────────────────────────                ───────────────────────────
-                                         ┌───────────────────────────┐
-   [Internet]                            │  Control Plane (API/Git)  │
-       │                                 │  Declarative policies +   │
-       ▼                                 │  workload inventory       │
-┌──────────────┐                         └───────┬───────────┬───────┘
-│ Single Box   │  ◄── Imperative rules           │ Reconcile │ (IP sets, maps,
-│ (IP/Port)    │      & central state            ▼           ▼  identities)
-└──────┬───────┘                         ┌────────────┐ ┌────────────┐
-       │                                 │ Host / NIC │ │ Host / NIC │
-  ┌────┴────┐                            │ Data Plane │ │ Data Plane │
-  ▼         ▼                            │ (eBPF/OVS) │ │ (eBPF/OVS) │
-[App A]───[App B]  (flat, trusted LAN)   └─────┬──────┘ └─────┬──────┘
-                                            [App A] ◄──X──► [App B]
-                                             (microsegmented edge)
+```goat
+    Legacy Perimeter Firewall                     Modern Distributed Firewall
++-------------------------------+       +---------------------------------------------+
+|                               |       |     +---------------------------------+     |
+|          +----------+         |       |     |    Control Plane (API / Git)    |     |
+|          | Internet |         |       |     | Declarative policy + inventory  |     |
+|          +----+-----+         |       |     +---------+-------------+---------+     |
+|               |               |       |               |  Reconcile  |               |
+|               v               |       |               v             v               |
+|     +-------------------+     |       |     +---------------+ +---------------+     |
+|     |    Single Box     |     |       |     |  Host / NIC   | |  Host / NIC   |     |
+|     | IP/Port - Static  |     |       |     |  Data Plane   | |  Data Plane   |     |
+|     +----+---------+----+     |       |     |  (eBPF / OVS) | |  (eBPF / OVS) |     |
+|          |         |          |       |     +-------+-------+ +-------+-------+     |
+|          v         v          |       |             |                 |             |
+|     +-------+   +-------+     |       |             v                 v             |
+|     | App A |<->| App B |     |       |         +-------+         +-------+         |
+|     +-------+   +-------+     |       |         | App A |<---X--->| App B |         |
+|         (trusted LAN)         |       |         +-------+         +-------+         |
+|                               |       |             (microsegmented edge)           |
++-------------------------------+       +---------------------------------------------+
 ```
 
 Four architectural shifts define how modern firewalls work—and the new engineering trade-offs they introduce.
