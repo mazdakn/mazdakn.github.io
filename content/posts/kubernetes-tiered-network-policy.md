@@ -2,7 +2,8 @@
 title: "Tiered Network Policy: Scaling Kubernetes Security"
 date: 2026-07-08
 series: "Tiered Network Policy"
-tags: ["kubernetes", "calico", "networking", "security"]
+tags: ["kubernetes", "firewall", "networking", "security"]
+aliases: ["/posts/tiered-policies-part-1/"]
 ---
 
 As Kubernetes clusters scale from a few development sandboxes to massive, multi-tenant production environments, platform teams often find themselves facing a configuration management crisis. A small number of microservices suddenly demand hundreds of individual Kubernetes NetworkPolicy objects. Managing them becomes operationally expensive, auditing them is difficult, and a single developer misconfiguration can easily drop critical production traffic or open a massive security hole.
@@ -139,6 +140,6 @@ spec:
 
 Combined, these features provide a native, multi-level strategy for scaling enterprise cluster security far beyond the limitations of a flat configuration.
 
-## Extending the Model: Calico Tiers
+## Beyond Architecture: Operating a Tiered Firewall
 
-While the native Kubernetes APIs introduce a better three-layer model and some control over rule priority, enterprise environments often require finer granularity. Calico expands on this concept by offering unlimited policy tiers, allowing you to design an arbitrary number of custom evaluation layers. Calico tiers will be discussed in the next post.
+Designing a clean hierarchy of trust is only half the battle. Whether you enforce tiers through Kubernetes `ClusterNetworkPolicy`, a CNI policy engine with custom layers, cloud hierarchical firewalls, or traditional enterprise zones, moving to a multi-layered firewall introduces a distinct set of Day 2 operational challenges—from tracing packets across layers and catching shadow rules to managing blast radius, rule rot, and team ownership. Those operational realities will be covered in the next post.
