@@ -1,7 +1,6 @@
 ---
 title: "[Diagram Demo: Mermaid] The Architecture of Modern Firewalls"
 date: 2026-12-12T10:04:00-07:00
-draft: true
 tags: ["firewall", "networking", "security", "microsegmentation", "ebpf", "diagram-demo"]
 ---
 
